@@ -1,4 +1,4 @@
----
+﻿﻿---
 layout: demo-article
 title: "FaXia — Publish Once, Reach Everywhere"
 date: 2026-07-10
@@ -9,7 +9,7 @@ permalink: /demos/faxia.html
 tags: ["blog", "publishing", "markdown", "cross-platform", "automation", "content-creator"]
 description: "Write once in Markdown, publish to 11+ blogging platforms simultaneously. Open-source, local-first desktop app and CLI tool for content creators."
 demo_link: "https://github.com/KylinLabAI/FaXia-App"
-status: prototype
+status: release
 logo: /assets/resources/faxia/logo_256.png
 ---
 
@@ -92,8 +92,8 @@ Run `faxia check` to verify every platform credential is still valid before you 
 
 ## Quick Start
 
-1. **Download** the installer for your platform or install via npm: `npm install -g faxia`
-2. **Configure** your credentials: use the desktop app Settings panel, or create `~/.faxia/config.json`
+1. **Download** the desktop installer for your platform (the CLI ships with it)
+2. **Configure** your credentials: use the desktop app Settings panel, or create `<data-dir>/config.json` (macOS `~/Library/Application Support/FaXia`, Windows `%APPDATA%\FaXia`, Linux `$XDG_DATA_HOME/FaXia`)
 3. **Prepare** your article: write in Markdown with optional frontmatter (title, tags, cover_image, summary)
 4. **Publish** with one command: `faxia publish my-article.md` — or launch the desktop app and select your file
 5. **Review results** — every platform shows a success/failure status with a direct link to the published post
@@ -108,7 +108,7 @@ Run `faxia check` to verify every platform credential is still valid before you 
 | macOS | [Latest Release](https://github.com/KylinLabAI/FaXia-App/releases/latest) | macOS 11+ (Intel & Apple Silicon) · Node.js 20+ (for CLI) |
 | Linux | [Latest Release](https://github.com/KylinLabAI/FaXia-App/releases/latest) | Ubuntu 20.04+ / Fedora 36+ (x64) · Node.js 20+ (for CLI) |
 
-> Download links are available on the [GitHub Releases](https://github.com/KylinLabAI/FaXia-App/releases/latest) page. CLI usage works today via `npm install -g faxia`.
+> Download links are available on the [GitHub Releases](https://github.com/KylinLabAI/FaXia-App/releases/latest) page. The CLI ships with the desktop installer; from a source checkout use `npm run start -- publish article.md`.
 
 ---
 
@@ -116,15 +116,16 @@ Run `faxia check` to verify every platform credential is still valid before you 
 
 - **Your credentials stay on your device** — tokens and cookies are stored in a local `.env` file or a local JSON config, never sent anywhere except directly to each platform's API
 - **No cloud, no account, no tracking** — FaXia is a fully local tool. There is no server, no telemetry, and no analytics
-- **Open source** — inspect, audit, and modify the code freely. MIT Licensed
+- **Licensing** — distributed under the KylinLab.tech commercial license (see `LICENSE` in the source repo); not MIT
 
 ---
 
 ## Roadmap
 
-- [x] Publish to all 11 platforms (GitHub Pages, WeChat, Zhihu, Juejin, Toutiao, Weibo, Reddit, X/Twitter, Medium, Facebook, LinkedIn)
-- [x] CLI interface (`faxia publish`, `faxia check`, `faxia login`)
+- [x] Publish to 11 platforms (GitHub Pages, WeChat, Zhihu, Juejin, Toutiao, Weibo, Reddit, Medium, Facebook, LinkedIn; X/Twitter adapter is a placeholder pending OAuth 1.0a)
+- [x] CLI interface (`faxia publish`, `faxia publish-folder`, `faxia check`, `faxia skills`, `faxia license status`, `faxia update check`)
 - [x] Electron desktop app with platform selector and publish results
+- [x] AI-assisted writing (Compose tab), blog library (Blogs tab) and skill packs (Settings → AI)
 - [x] Concurrent publishing with per-platform error isolation
 - [x] Publish history and auto-update of existing posts
 - [x] Dry-run mode and credential validation

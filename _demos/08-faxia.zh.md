@@ -1,4 +1,4 @@
----
+﻿﻿---
 layout: demo-article
 title: "发匣 FaXia — 写一次，全网分发"
 date: 2026-07-10
@@ -9,7 +9,7 @@ permalink: /zh/demos/faxia.html
 tags: ["博客", "发布", "Markdown", "跨平台", "自动化", "内容创作"]
 description: "写一份 Markdown，同时发布到 11+ 个内容平台。开源、本地优先的桌面应用和 CLI 工具，为内容创作者而生。"
 demo_link: "https://github.com/KylinLabAI/FaXia-App"
-status: prototype
+status: release
 logo: /assets/resources/faxia/logo_256.png
 ---
 
@@ -39,7 +39,7 @@ logo: /assets/resources/faxia/logo_256.png
 
 **发匣 FaXia** 让你只需准备一份 Markdown，它就能同时——真的是并行、不是串行——发布到所有你配置好的平台。你只管把文章写好，上传、转格式、传图、适配各个平台的奇葩规则，它全包了。
 
-习惯命令行？用 `tdp` 终端命令一条搞定。喜欢点鼠标？打开跨平台桌面应用，拖文件、选平台、点发布就行。两种方式用的是同一套稳定的发布内核，选你顺手的。
+习惯命令行？用 `faxia` 终端命令一条搞定。喜欢点鼠标？打开跨平台桌面应用，拖文件、选平台、点发布就行。两种方式用的是同一套稳定的发布内核，选你顺手的。
 
 ---
 
@@ -92,8 +92,8 @@ logo: /assets/resources/faxia/logo_256.png
 
 ## 快速上手
 
-1. **下载** 对应系统的安装包，或者直接用 npm：`npm install -g faxia`
-2. **配置凭证**：用桌面端设置面板，或者创建 `~/.faxia/config.json`
+1. **下载** 对应系统的桌面端安装包（CLI 随包提供）
+2. **配置凭证**：用桌面端设置面板，或者创建 `<数据目录>/config.json`（macOS `~/Library/Application Support/FaXia`、Windows `%APPDATA%\FaXia`、Linux `$XDG_DATA_HOME/FaXia`）
 3. **写文章**：用 Markdown，加个 YAML frontmatter 填标题、标签、封面图、摘要（可选）
 4. **一键发布**：`faxia publish 我的文章.md`，或者打开桌面端拖文件进去点按钮
 5. **看结果**：每个平台返回成功/失败状态和直达链接，点一下就能看到你的大作
@@ -108,7 +108,7 @@ logo: /assets/resources/faxia/logo_256.png
 | macOS | [最新版本](https://gitee.com/KylinLab/FaXia-App/releases/latest) | macOS 11+（Intel 与 Apple Silicon 均支持）· CLI 用户需 Node.js 20+ |
 | Linux | [最新版本](https://gitee.com/KylinLab/FaXia-App/releases/latest) | Ubuntu 20.04+ / Fedora 36+（x64）· CLI 用户需 Node.js 20+ |
 
-> 下载链接在 [Gitee Releases](https://gitee.com/KylinLab/FaXia-App/releases/latest) 页面。CLI 版本现在就可以用 `npm install -g faxia` 安装使用。
+> 下载链接在 [Gitee Releases](https://gitee.com/KylinLab/FaXia-App/releases/latest) 页面。CLI 随桌面安装包提供；从源码目录运行时使用 `npm run start -- publish article.md`。
 
 ---
 
@@ -116,15 +116,16 @@ logo: /assets/resources/faxia/logo_256.png
 
 - **凭证只保存在你本地**：Token 和 Cookie 存在本地 `.env` 文件或本地 JSON 配置里，除了直接调用各平台 API，绝不会发到任何其他地方
 - **无云端、无账号、无埋点**：纯本地工具，没有任何后端服务，没有用户统计，没有行为分析
-- **开源可审计**：代码完全开放，MIT 协议，随意查看、修改、二次开发
+- **授权方式** — 按 KylinLab.tech 商业许可发布（见源码仓库 `LICENSE`），非 MIT 协议
 
 ---
 
 ## 路线图
 
-- [x] 11 平台发布（GitHub Pages、微信公众号、知乎、掘金、头条、微博、Reddit、X/Twitter、Medium、Facebook、LinkedIn）
-- [x] CLI 命令：`faxia publish`、`faxia check`、`faxia login`
+- [x] 11 平台发布（GitHub Pages、微信公众号、知乎、掘金、头条、微博、Reddit、Medium、Facebook、LinkedIn；X/Twitter 适配器为占位，待实现 OAuth 1.0a）
+- [x] CLI 命令：`faxia publish`、`faxia publish-folder`、`faxia check`、`faxia skills`、`faxia license status`、`faxia update check`
 - [x] Electron 桌面端：平台选择器、发布结果面板
+- [x] AI 辅助写作（Compose 标签页）、博客库（Blogs 标签页）与技能包（设置 → AI）
 - [x] 并发发布 + 各平台错误隔离
 - [x] 发布历史记录 + 已发布文章自动更新
 - [x] dry-run 演练模式 + 凭证有效性检查
@@ -141,6 +142,6 @@ logo: /assets/resources/faxia/logo_256.png
 
 ## 社区与支持
 
-- [GitHub 仓库](https://github.com/KylinLabAI/发匣 FaXia-App)
-- [提交 Issue](https://github.com/KylinLabAI/发匣 FaXia-App/issues)
-- [平台配置指南](https://github.com/KylinLabAI/发匣 FaXia-App)
+- [GitHub 仓库](https://github.com/KylinLabAI/FaXia-App)
+- [提交 Issue](https://github.com/KylinLabAI/FaXia-App/issues)
+- [平台配置指南](https://github.com/KylinLabAI/FaXia-App)
