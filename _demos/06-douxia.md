@@ -83,11 +83,11 @@ Visit the [App Release Page](https://github.com/KylinLabAI/DouXia-App/releases/l
 
 ## Privacy
 
-Your data stays on your device. All conversations are stored locally in SQLite — nothing is uploaded to any server, ever. No account is required. Smart features (tagging, summaries, clustering) use your own API key, so you decide which AI provider to use and when. Core features work without internet.
+Your data stays on your device. All conversations are stored locally in SQLite — nothing is uploaded to any server, ever. Smart features (tagging, summaries, clustering) use your own API key, so you decide which AI provider to use and when. DouXia starts with an anonymous trial session — signing in with a LianXia account is optional. Core features work without internet.
 
 ## Status
 
-**Current Status:** Release — DouXia v1.0.0 is stable and available for Windows and macOS.
+**Current Status:** Release — DouXia v1.1.4 is stable and available for Windows and macOS.
 
 ## Links
 
